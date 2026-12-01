@@ -41,6 +41,9 @@
                         @endforeach
                         {{ $applications->links() }}
                     @else
+                    @if(session()->has('error'))
+                       {{ session()->get('error') }}     
+                    @endif
                         <div>
                             <div class="container mx-auto">
                                 <div
