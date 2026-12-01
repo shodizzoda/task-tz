@@ -3,9 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ApplicationStoreRequest;
+use App\Jobs\SendEmailJob;
+use App\Mail\ApplicationCreated;
 use Illuminate\Http\Request;
 use App\Models\Application;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 class ApplicationController extends Controller
 {
@@ -35,12 +39,14 @@ class ApplicationController extends Controller
             $path = $request->file('file')->storeAs('files', $name, 'public');
         }
 
-        Application::create([
+        $application = Application::create([
             'user_id' => Auth::user()->id,
             'subject' => $request->subject,
             'message' => $request->message,
             'file_url' => $path ?? null,
         ]);
+
+        dispatch(new SendEmailJob($application));
 
         return redirect()->back();
     }
