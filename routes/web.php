@@ -17,8 +17,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [MainController::class, 'dashboard'])->name('dashboard');
     Route::resource('applications', ApplicationController::class);
 
-    Route::get('applications/{application}/answer', [AnswerApplicationController::class, 'create'])->name('answers.create');
-    Route::post('applications/{application}/answer', [AnswerApplicationController::class, 'store'])->name('answers.store');
+    Route::get('applications/{application}/answer', [AnswerApplicationController::class, 'create'])->middleware('role')->name('answers.create');
+    Route::post('applications/{application}/answer', [AnswerApplicationController::class, 'store'])->middleware('role')->name('answers.store');
 });
 
 

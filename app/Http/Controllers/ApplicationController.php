@@ -4,15 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ApplicationStoreRequest;
 use App\Jobs\SendEmailJob;
-use App\Mail\ApplicationCreated;
 use Illuminate\Http\Request;
 use App\Models\Application;
 use App\Models\User;
-use Illuminate\Foundation\Auth\User as AuthUser;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\ViewErrorBag;
+
 
 class ApplicationController extends Controller
 {
