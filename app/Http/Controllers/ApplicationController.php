@@ -12,6 +12,7 @@ use Illuminate\Foundation\Auth\User as AuthUser;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\ViewErrorBag;
 
 class ApplicationController extends Controller
 {
@@ -20,7 +21,11 @@ class ApplicationController extends Controller
      */
     public function index()
     {
-        //
+        /** @var User|null $user */
+        $user = Auth::user();
+
+        $applications = $user->applications()->latest()->paginate(10);
+        return view('applications.index', compact('applications'));
     }
 
     /**
